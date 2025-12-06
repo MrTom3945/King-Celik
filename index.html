@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King Celik Kampfsportschule</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJzL3m6KzI20I6cW8h5dY3D7xM6vR9A6v+n5L1v+3l/zJb9x1/zE0v1K9/8Gz5w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        .kc-divider-animated {
+            height: 4px;
+            width: 70%;
+            margin: 60px auto;
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+            border-radius: 50px;
+            animation: glow-pulse 0.8s infinite ease-in-out;
+        }
+
+        .kc-divider {
+            width: 100%;
+            height: 4px;
+            margin: 60px auto;
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+            box-shadow: 0 0 15px #FFD700;
+            border-radius: 50px;
+        }
+
+
+        .hidden-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .show-section {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        :root {
+            --color-primary: #000000;
+            --color-accent: #FFD700;
+            --color-text-light: #ffffff;
+            --color-text-dark: #1f2937;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .text-kc-gold {
+            color: var(--color-accent);
+        }
+
+        .bg-kc-gold {
+            background-color: var(--color-accent);
+        }
+
+        .border-kc-gold {
+            border-color: var(--color-accent);
+        }
+
+        .kc-header-curved {
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border-bottom: none;
+        }
+
+        .kc-gradient {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+        }
+
+        .star-rating::before {
+            content: "★★★★★";
+            color: var(--color-accent);
+            letter-spacing: 0.1em;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.6) 50%, rgba(0, 0, 0, 0.4) 100%);
+        }
+    </style>
+
+</head>
+
+<body class="bg-[#f8f8f8] text-gray-900">
+
+    <div id="message-box"
+        class="fixed top-20 left-1/2 -translate-x-1/2 z-[100] transition-all duration-300 transform opacity-0 scale-95 pointer-events-none">
+        <div class="bg-kc-gold text-gray-900 px-6 py-3 rounded-xl shadow-2xl font-semibold flex items-center space-x-2">
+            <i data-lucide="info" class="w-5 h-5"></i>
+            <span id="message-text"></span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white kc-header-curved">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4 relative">
+
+            <!-- 1. Links: Logo Link -->
+            <a href="#hero" class="flex items-center z-30 group" aria-label="Zur Startseite">
+                <div class="transition duration-300">
+                    <img src="https://th.bing.com/th/id/R.4ec7a1e4a28093e959a19b118efb8ba1?rik=h8Ru4UQbYmn8zg&riu=http%3a%2f%2fking-celik.com%2fimages%2f8%2flogo.gif&ehk=fxXZqJ1xks5AU4zeRI%2fVsmy9%2bCxqw7F9LidB4hhiP%2fg%3d&risl=&pid=ImgRaw&r=0"
+                        alt="King Celik Logo"
+                        onerror="this.onerror=null; this.src='https://placehold.co/80x80/FFD700/000000?text=LOGO';"
+                        class="h-16 w-auto transition group-hover:opacity-80 rounded-full">
+                </div>
+            </a>
+
+            <!-- logo -->
+            <a href="#hero" class="flex-grow hidden md:flex justify-center z-30">
+                <h1
+                    class="text-xl sm:text-2xl lg:text-3xl font-black uppercase text-gray-900 select-none tracking-widest leading-none">
+                    👑​KING CELIK👑​
+                </h1>
+            </a>
+
+            <div class="flex items-center space-x-4 z-30">
+
+                <nav class="hidden lg:flex space-x-6">
+                    <a href="#about" class="text-gray-800 hover:text-kc-gold transition font-medium">Über uns</a>
+                    <a href="#courses" class="text-gray-800 hover:text-kc-gold transition font-medium">Kurse</a>
+                    <a href="#reviews" class="text-gray-800 hover:text-kc-gold transition font-medium">Bewertungen</a>
+                    <a href="#Events" class="text-gray-800 hover:text-kc-gold transition font-medium">Events</a>
+                    <a href="#contact" class="text-gray-800 hover:text-kc-gold transition font-medium">Kontakt</a>
+                </nav>
+
+                <!-- Social Media Icons -->
+                <div class="flex space-x-3 items-center">
+                    <!-- YouTube Logo -->
+                    <a href="https://www.youtube.com/@kingcelikkampfsportschule7310" target="_blank"
+                        aria-label="YouTube"
+                        class="text-gray-600 hover:text-red-600 transition duration-150 ease-in-out p-1 rounded-full hover:bg-gray-100">
+                        <i class="fab fa-youtube text-xl"></i>
+                    </a>
+
+                    <!-- Instagram Logo -->
+                    <a href="https://www.instagram.com/kingcelikkampfsportschule/" target="_blank"
+                        aria-label="Instagram"
+                        class="text-gray-600 hover:text-pink-600 transition duration-150 ease-in-out p-1 rounded-full hover:bg-gray-100">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+
+                    <!-- Facebook Logo -->
+                    <a href="https://www.facebook.com/KingCelikWorms" target="_blank" aria-label="Facebook"
+                        class="text-gray-600 hover:text-blue-600 transition duration-150 ease-in-out p-1 rounded-full hover:bg-gray-100">
+                        <i class="fab fa-facebook-f text-xl"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-button"
+                    class="lg:hidden text-gray-800 p-2 rounded-full hover:bg-gray-100 transition"
+                    aria-label="Menü öffnen">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-black/90 z-40 transform translate-x-full transition-transform duration-300 lg:hidden">
+        <div class="h-full w-full bg-gray-900 p-8 flex flex-col items-start space-y-8">
+            <button id="mobile-menu-close" class="self-end text-kc-gold p-2" aria-label="Menü schließen">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            <a href="#hero" class="text-3xl font-bold text-white hover:text-kc-gold transition w-full"
+                data-menu-item>Startseite</a>
+            <a href="#about" class="text-3xl font-bold text-white hover:text-kc-gold transition w-full"
+                data-menu-item>Über uns</a>
+            <a href="#courses" class="text-3xl font-bold text-white hover:text-kc-gold transition w-full"
+                data-menu-item>Kurse</a>
+            <a href="#reviews" class="text-3xl font-bold text-white hover:text-kc-gold transition w-full"
+                data-menu-item>Bewertungen</a>
+            <a href="#Events" class="text-3xl font-bold text-white hover:text-kc-gold transition w-full"
+                data-menu-item>Events</a>
+            <a href="#contact" class="text-3xl font-bold text-white hover:text-kc-gold transition w-full"
+                data-menu-item>Kontakt</a>
+
+            <a href="#courses" class="kc-btn kc-btn-primary mt-10 !text-xl w-full">
+                Jetzt Mitglied werden
+            </a>
+
+            <!-- Social Media im Mobile Menu -->
+            <div class="flex justify-center space-x-6 mt-8 w-full">
+                <!-- YouTube Logo -->
+                <a href="https://www.youtube.com/@kingcelikkampfsportschule7310" target="_blank" aria-label="YouTube"
+                    class="text-white hover:text-red-600 transition duration-150 ease-in-out">
+                    <i class="fab fa-youtube text-4xl"></i>
+                </a>
+
+                <!-- Instagram Logo -->
+                <a href="https://www.instagram.com/kingcelikkampfsportschule/" target="_blank" aria-label="Instagram"
+                    class="text-white hover:text-pink-600 transition duration-150 ease-in-out">
+                    <i class="fab fa-instagram text-4xl"></i>
+                </a>
+
+                <!-- Facebook Logo -->
+                <a href="https://www.facebook.com/KingCelikWorms" target="_blank" aria-label="Facebook"
+                    class="text-white hover:text-blue-600 transition duration-150 ease-in-out">
+                    <i class="fab fa-facebook-f text-4xl"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="relative min-h-screen flex items-center overflow-hidden bg-black py-20">
+            <div class="absolute inset-0 bg-cover bg-center"
+                style="background-image: url('https://i.postimg.cc/0ySpzhS1/Screenshot-2025-12-03-135039.png');">
+            </div>
+            <div class="hero-overlay absolute inset-0"></div>
+
+            <!-- Haupt-Inhalts-Container -->
+            <div class="z-10 container mx-auto px-4 md:px-8 max-w-6xl">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+
+                    <!-- LINKS: Titel -->
+                    <div class="text-center md:text-left text-white -mt-10">
+                        <h1
+                            class="text-5xl sm:text-6xl lg:text-7xl font-black uppercase mb-3 leading-tight text-kc-gold drop-shadow-lg">
+                            King Celik
+                        </h1>
+
+                        <p class="text-2xl sm:text-3xl text-white mb-4 font-light tracking-wide drop-shadow-md">
+                            👑Kampfsportschule in Worms👑
+                        </p>
+
+                        <p
+                            class="text-lg text-gray-200 max-w-md md:max-w-lg mx-auto md:mx-0 leading-relaxed drop-shadow">
+                            Professionelles Training für Kinder, Teens und Erwachsene. Mit Herz, Disziplin und echter
+                            familiärer Atmosphäre. Kommen Sie vorbei und sichern Sie sich zwei kostenfreie
+                            Probetrainings, wir beraten Sie gerne persönlich.
+                        </p>
+                    </div>
+
+                    <!-- RECHTS: Tabelle -->
+                    <div class="flex justify-end w-full">
+                        <div
+                            class="bg-black/70 backdrop-blur-md border border-kc-gold rounded-2xl p-6 shadow-2xl text-white w-full max-w-md">
+
+                            <h3 class="text-3xl font-bold text-kc-gold mb-4 uppercase">WOCHENPLAN</h3>
+
+                            <div class="space-y-4 text-lg">
+
+                                <!-- Montag -->
+                                <div class="border-b border-kc-gold/40 pb-3">
+                                    <div class="font-semibold text-kc-gold">Montag (Mo)</div>
+                                    <div class="text-gray-200">Geschlossen</div>
+                                </div>
+
+                                <!-- Dienstag -->
+                                <div class="border-b border-kc-gold/40 pb-3">
+                                    <div class="font-semibold text-kc-gold">Dienstag (Di)</div>
+                                    <ul class="text-gray-200 list-disc list-inside ml-2">
+                                        <li>17–18 Uhr — Kinder</li>
+                                        <li>18–19 Uhr — Teens</li>
+                                        <li>19–20:30 Uhr — Erwachsene</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Mittwoch -->
+                                <div class="border-b border-kc-gold/40 pb-3">
+                                    <div class="font-semibold text-kc-gold">Mittwoch (Mi)</div>
+                                    <div class="text-gray-200">Sparringstag (gleiche Zeiten)</div>
+                                </div>
+
+                                <!-- Donnerstag -->
+                                <div class="border-b border-kc-gold/40 pb-3">
+                                    <div class="font-semibold text-kc-gold">Donnerstag (Do)</div>
+                                    <div class="text-gray-200">19–20:30 Uhr — Boxen</div>
+                                </div>
+
+                                <!-- Freitag -->
+                                <div>
+                                    <div class="font-semibold text-kc-gold">Freitag (Fr)</div>
+                                    <ul class="text-gray-200 list-disc list-inside ml-2">
+                                        <li>17–18 Uhr — Kinder</li>
+                                        <li>18–19 Uhr — Teens</li>
+                                        <li>19–20:30 Uhr — Erwachsene</li>
+                                    </ul>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <div class="kc-divider"></div>
+
+        <!-- Über uns -->
+        <section id="about" class="py-20 sm:py-28 bg-white text-gray-800">
+            <div class="container mx-auto px-6 lg:px-8 max-w-6xl">
+
+                <!-- Titel -->
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-center mb-12 uppercase text-black">
+                    Über uns
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-12 items-start">
+
+                    <!-- TEXTLINKS -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-kc-gold mb-4">Inhaber & Geschäftsführer</h3>
+                        <p class="text-lg leading-relaxed mb-8">
+                            <strong class="text-kc-gold">Orhan & Berna Celik</strong>
+                        </p>
+
+                        <h3 class="text-2xl font-bold text-kc-gold mb-4">Philosophie</h3>
+
+                        <p class="text-lg mb-6 leading-relaxed">
+                            Aus meiner langjährigen Tätigkeit als Profi-Kämpfer und Trainer im Kampfsport
+                            habe ich mich entschlossen, die King Celik Kampfsportschule als Familienunternehmen zu
+                            gründen.
+                        </p>
+
+                        <p class="text-lg mb-6 leading-relaxed">
+                            Bei den professionellen Trainingseinheiten bin ich an jedem einzelnen Schüler als
+                            Individuum interessiert. Ich bin überzeugt davon, in jedem Einzelnen sowohl das Interesse
+                            am Kampfsport als auch an der natürlichen Bewegung des eigenen Körpers wecken zu können.
+                        </p>
+
+                        <p class="text-lg mb-6 italic leading-relaxed border-l-4 border-kc-gold pl-4">
+                            „Der Wille gestaltet den Menschen. Zum Erfolg braucht er jedoch Mut und Ausdauer.“
+                            <br>
+                            — Bruce Lee
+                        </p>
+
+                        <p class="text-lg mb-10 leading-relaxed">
+                            Den Weg zeige ich euch – doch gehen müsst ihr ihn selbst.
+                            <br><strong class="text-kc-gold">Euer Orhan Celik</strong>
+                        </p>
+
+                        <h3 class="text-2xl font-bold text-kc-gold mb-4">Zu meiner Person</h3>
+
+                        <ul class="list-disc list-inside text-lg leading-relaxed space-y-1 mb-8">
+                            <li>1987 mit Kickboxen und Taekwondo angefangen</li>
+                            <li>Ab 1991 aktiv im Boxsport</li>
+                            <li>Kämpfername: „The Barbar“</li>
+                        </ul>
+
+                        <h4 class="text-xl font-bold text-kc-gold mb-2">Graduierungen & Lizenzen</h4>
+                        <ul class="list-disc list-inside text-lg leading-relaxed space-y-1 mb-8">
+                            <li>5. DAN Kickboxen, 4. DAN Taekwondo</li>
+                            <li>Kickboxen A-Lizenz</li>
+                            <li>Taekwondo A-Lizenz</li>
+                            <li>Amateur Boxen C-Lizenz</li>
+                            <li>Profi Boxen A-Lizenz</li>
+                            <li>Lizensierter Kampfrichter</li>
+                            <li>Lizensierter Selbstverteidigungstrainer</li>
+                        </ul>
+
+                        <h4 class="text-xl font-bold text-kc-gold mb-2">Erfolge – Kickboxen (Amateur)</h4>
+                        <ul class="list-disc list-inside text-lg leading-relaxed space-y-1 mb-8">
+                            <li>Mehrfacher Deutscher Meister & Europameister (DBO, WAKO, WKA)</li>
+                            <li>Mehrfacher Deutscher Meister (WKC, WFMC)</li>
+                            <li>Europameister IAF International Jou-Chan-Do 1995</li>
+                            <li>Weltmeister & Grand Champion Sieger SAKEV</li>
+                            <li>Bronze – Senioren-WM WKC 2011</li>
+                        </ul>
+
+                        <h4 class="text-xl font-bold text-kc-gold mb-2">Erfolge – Kickboxen (Profi)</h4>
+                        <ul class="list-disc list-inside text-lg leading-relaxed space-y-1 mb-8">
+                            <li>Profi Europameister Vollkontakt 1996–2005 (WKA) – ungeschlagen</li>
+                            <li>Profi Europameister International Jou-Chan-Do 2004</li>
+                            <li>Profi Deutscher Meister DBO 1995</li>
+                        </ul>
+
+                        <h4 class="text-xl font-bold text-kc-gold mb-2">Erfolge – Boxen (Amateur)</h4>
+                        <ul class="list-disc list-inside text-lg leading-relaxed space-y-1 mb-8">
+                            <li>Südwestmeister 1991</li>
+                        </ul>
+
+                        <h4 class="text-xl font-bold text-kc-gold mb-2">Ehrungen</h4>
+                        <p class="text-lg leading-relaxed mb-6">
+                            Sportlerehrung der Stadt Pirmasens:
+                            <strong class="text-kc-gold">Sport-Ehrenplakette in Gold</strong>
+                            für Deutsche & Europameistertitel.
+                        </p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-12 items-start mt-16">
+
+                        <!-- Bild 1 -->
+                        <div class="rounded-xl overflow-hidden shadow-2xl">
+                            <img src="https://th.bing.com/th/id/R.58d844d3992cdd664041ef0cc7f0b0e4?rik=PFh3neZ4vM4Xig&riu=http%3a%2f%2fking-celik.com%2fimages%2fn%2ffa.celik-582.jpg&ehk=NYgifieXpSos4HRlkxsBaVqVDBhM1zXrZE6EfhMLQlo%3d&risl=&pid=ImgRaw&r=0"
+                                class="w-full h-full object-cover" alt="Orhan Celik – Kampfsportschule King Celik">
+                        </div>
+
+                        <!-- Bild 2 -->
+                        <div class="rounded-xl overflow-hidden shadow-2xl">
+                            <img src="https://th.bing.com/th/id/R.952c5cf2f0a2a57cb05756ffa6b0cbb3?rik=zgJSJiySiKsgRw&riu=http%3a%2f%2fking-celik.com%2fimages%2f4%2fcelik-354.jpg&ehk=y8JNgSESSAzttYlIaxDWTUKg1%2fk%2f3EM6WreURuzD6oE%3d&risl=&pid=ImgRaw&r=0"
+                                class="w-full h-full object-cover" alt="Zweites Bild">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="kc-divider"></div>
+
+
+        <!-- Kursangebote -->
+        <section id="courses" class="py-20 sm:py-28 kc-gradient text-white">
+            <div class="container mx-auto px-6 lg:px-8 max-w-6xl">
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-center mb-16 uppercase text-kc-gold">
+                    Unsere Kurse – Für jedes Alter das Richtige
+                </h2>
+
+                <!-- 1. REIHE – Kinder & Teens -->
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+
+                    <!-- Kinder -->
+                    <div
+                        class="bg-gray-900 p-6 rounded-xl shadow-2xl border-t-4 border-kc-gold flex flex-col h-full transform hover:scale-[1.03] transition duration-300">
+                        <div class="rounded-xl overflow-hidden shadow-xl mb-4">
+                            <img src="https://placehold.co/600x400/333333/FFD700?text=Kinder+Gruppe"
+                                class="w-full h-40 object-cover" alt="Kinder Kickboxen">
+                        </div>
+
+                        <i data-lucide="baby" class="w-10 h-10 mb-4 text-kc-gold"></i>
+                        <h3 class="text-2xl font-bold mb-3">Kinder Kickboxen</h3>
+                        <p class="text-kc-gold font-semibold mb-2">Ab 3,5 bis 9 Jahren</p>
+                        <p class="text-gray-300">Dienstag & Freitag, 17–18 Uhr</p>
+                        <p class="text-gray-300">-----------------------------------------------------------------</p>
+                        <p class="text-gray-300">Beim Kinder Kickboxen lernen Kinder ab 4 Jahren, ihre Ziele durch
+                            gezieltes Training zu erreichen. Dabei geht es um die Stärkung von Ausdauer, Koordination,
+                            Beweglichkeit, Kraft und Schnelligkeit, welche in den jungen Jahren besonders entscheidend
+                            sind.</p>
+                    </div>
+
+                    <!-- Teens -->
+                    <div
+                        class="bg-gray-900 p-6 rounded-xl shadow-2xl border-t-4 border-kc-gold flex flex-col h-full transform hover:scale-[1.03] transition duration-300">
+                        <div class="rounded-xl overflow-hidden shadow-xl mb-4">
+                            <img src="https://placehold.co/600x400/333333/FFD700?text=Teens+Gruppe"
+                                class="w-full h-40 object-cover" alt="Teens Kickboxen">
+                        </div>
+
+                        <i data-lucide="shield" class="w-10 h-10 mb-4 text-kc-gold"></i>
+                        <h3 class="text-2xl font-bold mb-3">Teens</h3>
+                        <p class="text-kc-gold font-semibold mb-2">Ab 9 bis 14 Jahren</p>
+                        <p class="text-gray-300">Dienstag & Freitag, 18–19 Uhr</p>
+                        <p class="text-gray-300">-----------------------------------------------------------------</p>
+                        <p class="text-gray-300">Beim Teens Kickboxen, welches auf dem Kinder Kickboxen aufbaut,
+                            begreifen die Heranwachsenden immer mehr, was es bedeutet, im Wettkampf zu sein.
+                            Sie realisieren, dass Sie mit Talent, Fleiß und Disziplin es sehr weit bringen können.
+                            Im Teens Kickboxtraining übernehmen die Jugendlichen darüber hinaus viel Verantwortung,
+                            indem sie die Teilnehmer des Kinderkickboxens unterstützen und bei ihren Übungen
+                            korrigieren, welches auch später ein Teil ihrer Gürtelprüfung darstellt.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- 2. REIHE – Erwachsene, Boxen & Sparringstag -->
+                <div class="grid md:grid-cols-3 gap-8">
+
+                    <!-- Erwachsene -->
+                    <div
+                        class="bg-gray-900 p-6 rounded-xl shadow-2xl border-t-4 border-kc-gold flex flex-col h-full transform hover:scale-[1.03] transition duration-300">
+                        <div class="rounded-xl overflow-hidden shadow-xl mb-4">
+                            <img src="https://placehold.co/600x400/333333/FFD700?text=Erwachsene+Gruppe"
+                                class="w-full h-40 object-cover" alt="Erwachsene Kickboxen">
+                        </div>
+
+                        <i data-lucide="dumbbell" class="w-10 h-10 mb-4 text-kc-gold"></i>
+                        <h3 class="text-2xl font-bold mb-3">Erwachsene</h3>
+                        <p class="text-kc-gold font-semibold mb-2">Ab 14 Jahren</p>
+                        <p class="text-gray-300">Dienstag & Freitag, 19–20:30 Uhr</p>
+                        <p class="text-gray-300">---------------------------------------</p>
+                        <p class="text-gray-300">Es werden Erfolgserlebnisse erzielt.
+
+                            Positive Veränderungen am eigenen Körper.
+
+                            Stärkt das Selbstvertrauen.
+
+                            Gesamtes Herz-Kreislauf-System wird gestärkt.
+
+                            Schwierige Situationen werden leichter gemeistert.
+
+                            Hervorragender Weg zur Selbstverteidigung. </p>
+                    </div>
+
+                    <!-- Boxen -->
+                    <div
+                        class="bg-gray-900 p-6 rounded-xl shadow-2xl border-t-4 border-kc-gold flex flex-col h-full transform hover:scale-[1.03] transition duration-300">
+                        <div class="rounded-xl overflow-hidden shadow-xl mb-4">
+                            <img src="https://placehold.co/600x400/333333/FFD700?text=Boxen"
+                                class="w-full h-40 object-cover" alt="Boxen Kurs">
+                        </div>
+
+                        <i data-lucide="shield" class="w-10 h-10 mb-4 text-kc-gold"></i>
+                        <h3 class="text-2xl font-bold mb-3">Boxen</h3>
+                        <p class="text-kc-gold font-semibold mb-2">Ab 9 Jahren</p>
+                        <p class="text-gray-300">Infos folgen…</p>
+                        <p class="text-gray-300">---------------------------------------</p>
+                        <p class="text-gray-300">Technik & Taktik Schulung:
+
+                            Grundstellung & Beinarbeit
+
+                            Angriffstechniken
+
+                            Abwehrtechniken
+
+                            Fitness, Kondition & Koordination:
+
+                            Allgemeine & Boxspezifische Ausdauer
+
+                            Kraft und Schnelligkeit
+
+                            Beweglichkeit </p>
+                    </div>
+
+                    <!-- Sparringstag -->
+                    <div
+                        class="bg-gray-900 p-6 rounded-xl shadow-2xl border-t-4 border-kc-gold flex flex-col h-full transform hover:scale-[1.03] transition duration-300">
+                        <div class="rounded-xl overflow-hidden shadow-xl mb-4">
+                            <img src="https://placehold.co/600x400/333333/FFD700?text=Sparringstag"
+                                class="w-full h-40 object-cover" alt="Sparringstag Gruppe">
+                        </div>
+
+                        <i data-lucide="swords" class="w-10 h-10 mb-4 text-kc-gold"></i>
+                        <h3 class="text-2xl font-bold mb-3">Sparringstag</h3>
+                        <p class="text-kc-gold font-semibold mb-2">Alle Alters- & Leistungsklassen</p>
+                        <p class="text-gray-300">Mittwochs …</p>
+                        <p class="text-gray-300">---------------------------------------</p>
+                        <p class="text-gray-300">Beim Sparringstag haben alle Teilnehmer die Möglichkeit, das Gelernte
+                            kontrolliert und realistisch anzuwenden.
+                            Im Vordergrund stehen Technik, Timing, Distanzgefühl und strategisches Denken.
+                            Unter professioneller Aufsicht entwickeln die Sportler Selbstvertrauen, Übersicht und ein
+                            besseres Verständnis für echte Kampfsituationen ohne dabei Sicherheit und Fairness aus den
+                            Augen zu verlieren.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <div class="kc-divider"></div>
+
+        <!-- 4. Bewertungen (Reviews) Section -->
+        <section id="reviews" class="py-20 sm:py-28 bg-gray-100 text-gray-800">
+            <div class="container mx-auto px-6 lg:px-8 max-w-6xl">
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-center mb-6 uppercase text-black">
+                    Was unsere Mitglieder sagen
+                </h2>
+                <div class="text-center mb-12">
+                    <span class="star-rating text-4xl mr-3"></span>
+                    <p class="text-2xl font-bold inline-block align-middle">
+                        <span class="text-kc-gold">5.0</span> / 5.0
+                    </p>
+                    <p class="text-sm text-gray-600 font-medium">Basierend auf 16 exzellenten Bewertungen</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+
+                    <!-- Testimonial 1 -->
+                    <div
+                        class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-kc-gold flex flex-col justify-between">
+                        <i data-lucide="quote" class="w-8 h-8 text-kc-gold mb-4"></i>
+                        <p class="italic text-gray-700 mb-4 flex-grow">
+                            "Meine Tochter hat durch das Training ihre Ängste überwunden und eine große Entwicklung
+                            gemacht. Dank Trainer*in Orhan & Berna Celik: Sehr empfehlenswert!"
+                        </p>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div
+                        class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-kc-gold flex flex-col justify-between">
+                        <i data-lucide="quote" class="w-8 h-8 text-kc-gold mb-4"></i>
+                        <p class="italic text-gray-700 mb-4 flex-grow">
+                            "Sehr professionell und gleichzeitig familiär. Der Umgang mit den Kindern ist toll! Meine
+                            Tochter hat mit 3,5 Jahren begonnen und liebt das Training. Die beste Kampfschule in Worms
+                            und Umgebung!"
+                        </p>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div
+                        class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-kc-gold flex flex-col justify-between">
+                        <i data-lucide="quote" class="w-8 h-8 text-kc-gold mb-4"></i>
+                        <p class="italic text-gray-700 mb-4 flex-grow">
+                            "Unsere beiden Kids lieben das Training. Trainer Celik macht das super mit den Kindern. Eine
+                            tolle Umgebung für Entwicklung und Spaß."
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <div class="kc-divider"></div>
+
+        <!-- Events -->
+        <section id="Events" class="py-20 sm:py-28 kc-gradient text-white">
+            <div class="container mx-auto px-6 lg:px-8 max-w-6xl">
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-center mb-16 uppercase text-kc-gold">
+                    Unsere letzte Events
+                </h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                    <!-- Event 1 -->
+                    <div
+                        class="bg-gray-900 rounded-lg overflow-hidden shadow-xl hover:shadow-kc-gold transition duration-300 group flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://i.postimg.cc/pTd2mw6x/Screenshot-2025-12-04-173053.png"
+                                alt="Bild eines Trainingsmoments"
+                                class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        </div>
+                        <div class="p-4 flex-grow flex flex-col justify-center text-center">
+                            <h3 class="text-kc-gold font-bold text-lg mb-1">Weltmeisterschaft 2025</h3>
+                            <p class="text-gray-300 text-sm">3 Kämpfer und 4 Weltmeistertiteln erzielt!</p>
+                        </div>
+                    </div>
+
+                    <!-- Event 2 -->
+                    <div
+                        class="bg-gray-900 rounded-lg overflow-hidden shadow-xl hover:shadow-kc-gold transition duration-300 group flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://i.postimg.cc/dtncyHGk/Screenshot-2025-12-04-173343.png"
+                                alt="Bild eines Erwachsenen-Trainings"
+                                class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        </div>
+                        <div class="p-4 flex-grow flex flex-col justify-center text-center">
+                            <h3 class="text-kc-gold font-bold text-lg mb-1">Training</h3>
+                            <p class="text-gray-300 text-sm">Gemeinsames training und sparring mit Shogun Pirmasens!</p>
+                        </div>
+                    </div>
+
+                    <!-- Event 3 -->
+                    <div
+                        class="bg-gray-900 rounded-lg overflow-hidden shadow-xl hover:shadow-kc-gold transition duration-300 group flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://i.postimg.cc/MHNRPbQV/Screenshot-2025-12-04-173723.png"
+                                alt="Bild eines Gruppenfotos"
+                                class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        </div>
+                        <div class="p-4 flex-grow flex flex-col justify-center text-center">
+                            <h3 class="text-kc-gold font-bold text-lg mb-1">Gürtelprüfung 2024</h3>
+                            <p class="text-gray-300 text-sm">2 erste Dan träger: Tomasz Rudzinski und Kaan Arel Celik!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Event 4 -->
+                    <div
+                        class="bg-gray-900 rounded-lg overflow-hidden shadow-xl hover:shadow-kc-gold transition duration-300 group flex flex-col">
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://i.postimg.cc/mrmPpyxL/Screenshot-2025-12-04-173854.png"
+                                alt="Bild eines Kindes beim Erfolgserlebnis"
+                                class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        </div>
+                        <div class="p-4 flex-grow flex flex-col justify-center text-center">
+                            <h3 class="text-kc-gold font-bold text-lg mb-1">Deutsche Meisterschaft 2024</h3>
+                            <p class="text-gray-300 text-sm">3 Kämpfer 1.Platz und 1 Kämpfer 2. Platz!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <p class="text-lg font-medium text-gray-300">Besuchen Sie uns, um die Stimmung live zu erleben!</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="kc-divider"></div>
+
+        <!-- 6. Kontakt & Standort -->
+        <section id="contact" class="py-20 sm:py-28 bg-white text-gray-800">
+            <div class="container mx-auto px-6 lg:px-8 max-w-6xl">
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-center mb-12 uppercase text-black">
+                    Standort & Kontakt
+                </h2>
+
+                <div class="grid md:grid-cols-3 gap-10 text-center">
+
+                    <!-- Adresse -->
+                    <div class="p-6 bg-gray-50 rounded-xl shadow-md">
+                        <i data-lucide="map-pin" class="w-8 h-8 mx-auto text-kc-gold mb-3"></i>
+                        <h3 class="text-xl font-bold mb-2">Standort</h3>
+                        <p class="text-gray-700">Scheidtstraße 28</p>
+                        <p class="text-gray-700">67547 Worms</p>
+                        <!-- Geändert: Führt zu einer Google Maps Suche (Platzhalter) -->
+                        <a href="https://maps.google.com/?q=Scheidtstraße+28,+67547+Worms" target="_blank"
+                            class="text-kc-gold hover:text-black mt-2 inline-block font-semibold transition">
+                            Karte/Standort anzeigen
+                        </a>
+                    </div>
+
+                    <!-- Kontakt -->
+                    <div class="p-6 bg-gray-50 rounded-xl shadow-md">
+                        <i data-lucide="phone" class="w-8 h-8 mx-auto text-kc-gold mb-3"></i>
+                        <h3 class="text-xl font-bold mb-2">Telefon & E-Mail</h3>
+                        <p class="text-gray-700">Telefon: <a href="tel:+4917622054229" class="hover:underline">0176
+                                22054229</a></p>
+                        <p class="text-gray-700">E-Mail: <a href="E-Mail: info@king-celik.de"
+                                class="hover:underline">info@king-celik.de</a></p>
+                    </div>
+
+                    <!-- Öffnungszeiten -->
+                    <div class="p-6 bg-gray-50 rounded-xl shadow-md">
+                        <i data-lucide="calendar-check" class="w-8 h-8 mx-auto text-kc-gold mb-3"></i>
+                        <h3 class="text-xl font-bold mb-2">Öffnungszeiten</h3>
+                        <p class="text-gray-700">???</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="kc-gradient py-12">
+            <div class="container mx-auto px-6 lg:px-8 max-w-4xl text-center">
+                <h3 class="text-3xl font-bold text-white mb-6">
+                    Bereit für deinen Start in Worms?
+                </h3>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-400 py-6 border-t border-kc-gold/20">
+        <div class="container mx-auto px-4 text-center text-sm">
+            &copy; 2024 King Celik Kampfsportschule. Alle Rechte vorbehalten. | <a href="#"
+                class="hover:text-kc-gold transition">Impressum</a> | <a href="#"
+                class="hover:text-kc-gold transition">Datenschutz</a>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const msgBox = document.getElementById('message-box');
+        const msgText = document.getElementById('message-text');
+        let hideTimeout;
+
+        function showMessage(message) {
+            clearTimeout(hideTimeout);
+            msgText.textContent = message;
+            msgBox.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+            msgBox.classList.add('opacity-100', 'scale-100');
+
+            hideTimeout = setTimeout(() => {
+                msgBox.classList.remove('opacity-100', 'scale-100');
+                msgBox.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+            }, 4000);
+        }
+
+        const showTimesBtn = document.getElementById('show-times-btn');
+        if (showTimesBtn) {
+            showTimesBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                showMessage('Die Trainingszeiten werden in einem zukünftigen Update als Modal angezeigt. Bitte kontaktieren Sie uns direkt für aktuelle Zeiten.');
+            });
+        }
+
+        // --- Mobile Menu Toggle ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuItems = document.querySelectorAll('[data-menu-item]');
+
+        function toggleMobileMenu() {
+            if (mobileMenu.classList.contains('translate-x-full')) {
+                mobileMenu.classList.remove('translate-x-full');
+            } else {
+                mobileMenu.classList.add('translate-x-full');
+            }
+        }
+
+        mobileMenuButton.addEventListener('click', toggleMobileMenu);
+        mobileMenuClose.addEventListener('click', toggleMobileMenu);
+
+        mobileMenuItems.forEach(item => {
+            item.addEventListener('click', () => {
+                setTimeout(() => {
+                    mobileMenu.classList.add('translate-x-full');
+                }, 300);
+            });
+        });
+
+
+
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const sections = document.querySelectorAll("section");
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("show-section");
+                    }
+                });
+            }, { threshold: 0.05 });
+
+            sections.forEach(section => {
+                section.classList.add("hidden-section");
+                observer.observe(section);
+            });
+        });
+    </script>
+
+</body>
+
+</html>
